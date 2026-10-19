@@ -1,16 +1,18 @@
 import express from "express"
 import dotenv from "dotenv"
 dotenv.config()
-import bodyParser from "body-parser"
+import authRoute from "./Routes/authRoute.js"
 import mongoose from "mongoose"
-
+import dns from "dns"
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const port = process.env.PORT || 3000
-
 const app = express();
 
-app.use("/",(req,res,next)=>{
-    res.send("<h3>Hello hi</h3>")
-})
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use('/api/v1/auth',authRoute)
 
 // DATA BASE CONNECTION
 
