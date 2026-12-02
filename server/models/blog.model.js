@@ -5,20 +5,36 @@ const Blog = mongoose.Schema({
         type:String,
         require:true
     },
-    content:{
-        type:String,
-        require:true
-    },
     subTitle:{
         type:String,
         require:true
     },
+    content:{
+        type:String,
+        require:true
+    },
+    poster:{
+        type:String,
+        require:true
+    },
+   
     ref:{
         type:String
     },
     createdAt:{
         type:Date,
         default:Date.now()
+    },
+    user:{
+        id:{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"users",
+            require:true
+        },
+        name:{
+            type:String,
+            require:true
+        }
     }
 })
 
