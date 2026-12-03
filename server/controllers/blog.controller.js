@@ -80,3 +80,47 @@ export const getByTitle = async (req, res, next) => {
         return res.status(500).json({ message: "server issue", success: false })
     }
 }
+
+export const editBlog = async (req,res,next) => {
+    
+    try {
+        const blogId = req.params.id
+        
+        const isExist = await blogModel.exists({_id:blogId})
+        
+        if(!isExist){
+            return res.status(401).json({message:"Invalid ID" , suceses:false})
+        }
+
+        const updatedBlog = await blogModel.findByIdAndUpdate(blogId,{$set:req.body},{new:true})
+
+        return res.status(200).json({message:"Blog updated" , suceses:true, newBlog:updatedBlog})
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({message:"Server issue" , suceses:false})
+        
+    }
+}
+export const deleteBlog = async (req,res,next) => {
+    
+    
+    try {
+        const blogId = req.params.id
+    
+        const isExist = await blogModel.exists({_id:blogId})
+        
+        if(!isExist){
+            return res.status(401).json({message:"Invalid ID" , suceses:false})
+        }
+
+        const deleteBlog = await blogModel.findByIdAndDelete(blogId)
+
+        return res.status(200).json({message:"Blog deleted" , suceses:true})
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({message:"Server issue" , suceses:false})
+        
+    }
+}
