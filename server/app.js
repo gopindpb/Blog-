@@ -3,6 +3,7 @@ import dotenv from "dotenv"
 dotenv.config()
 import authRoute from "./Routes/authRoute.js"
 import blogRoute from "./Routes/blogRoute.js"
+import userRoute from "./Routes/userRoute.js"
 import mongoose from "mongoose"
 import dns from "dns"
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
@@ -18,6 +19,9 @@ app.use('/api/v1/auth',authRoute)
 
 // Blog Route
 app.use('/api/v1/blog',blogRoute)
+
+// User Route
+app.use('/api/v1/user',userRoute)
 
 // DATA BASE CONNECTION
 

@@ -1,10 +1,10 @@
 import express from "express"
 import { createBlog, deleteBlog, editBlog, getAllBlogs, getByTitle, getSingleBlog } from "../controllers/blog.controller.js"
-import { authentication } from "../auth/verifyToken.js"
+import { authentication, restrict } from "../auth/verifyToken.js"
 const route = express.Router()
 
 //  http://localhost:2000/api/v1/blog/createblog
-route.post('/createblog',authentication,createBlog)
+route.post('/createblog',authentication,restrict(["user"]),createBlog)
 
 //  http://localhost:2000/api/v1/blog/getallblogs
 route.get('/getallblogs',getAllBlogs)
@@ -16,10 +16,10 @@ route.get('/getsingleblog/:id',getSingleBlog)
 route.get('/getbytitle/:title',getByTitle)
 
 //  http://localhost:2000/api/v1/blog/editBlog/:id
-route.put('/editblog/:id',authentication,editBlog)
+route.put('/editblog/:id',authentication,restrict(["user"]),editBlog)
 
 //  http://localhost:2000/api/v1/blog/editBlog/:id
-route.delete('/deleteblog/:id',authentication,deleteBlog)
+route.delete('/deleteblog/:id',authentication,restrict(["user","admin"]),deleteBlog)
 
 
 export default route
